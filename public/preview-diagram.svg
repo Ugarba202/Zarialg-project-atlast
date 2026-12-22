@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 720" width="1000" height="720" preserveAspectRatio="none">
+  <title>Fictional diagram for the interface preview</title>
+  <defs>
+    <pattern id="blocks" width="125" height="92" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+      <rect width="125" height="92" fill="#e8eee3"/>
+      <path fill="none" stroke="#fbfcf8" stroke-width="4" d="M0 0V92H125V0H0M62 0V92M0 44H125M29 44V92"/>
+      <path fill="#e0e7db" d="M9 9h33v19H9zm64 0h36v25H73zm0 47h19v27H73zm24 0h18v13H97zM9 52h12v29H9zm27 0h18v12H36z"/>
+    </pattern>
+    <pattern id="squares" width="158" height="106" patternUnits="userSpaceOnUse" patternTransform="rotate(-22)">
+      <rect width="158" height="106" fill="#eef0e6"/>
+      <path fill="none" stroke="#fffef9" stroke-width="5" d="M0 0H158V106H0ZM0 50H158M85 0V50M52 50V106M114 50V106"/>
+      <path fill="#e7e9dc" d="M10 11h29v30H10zm36 0h28v19H46zm46 0h55v30H92zm-81 50h29v28H11zm49 0h44v36H60zm63 0h26v19h-26z"/>
+    </pattern>
+    <g id="park">
+      <path fill="#d0e7c7" d="M9 0h134q9 0 9 10v78q0 10-9 10H9q-9 0-9-10V10Q0 0 9 0"/>
+      <path fill="none" stroke="#eaf4dd" stroke-width="3" d="M-1 78Q46 96 58 48T153 19M74 99Q41 63 22 0"/>
+      <path fill="#beddb8" d="M113 37h28v36h-28z"/>
+      <g fill="#b2d5ad"><circle cx="16" cy="51" r="9"/><circle cx="26" cy="38" r="7"/><circle cx="90" cy="70" r="10"/><circle cx="74" cy="56" r="8"/><circle cx="46" cy="17" r="8"/></g>
+    </g>
+    <path id="streets" d="M-10 94L363 206Q413 218 453 200L1005 5M-20 435L231 280L459 347L632 276L901 362L1020 306M-2 665L203 585L370 614L696 508L838 540L1032 475M34 723L120 457L100 356L190 -10M260 725L318 461L310 309L401 -10M483 -20L542 164L524 321L640 741M714 -9L771 81L695 303L776 529L709 720M942 -15L909 119L973 332L929 516L1003 730M13 243L113 269L243 238L319 268M695 308L747 176L904 126M325 470L444 432L540 467L729 392L827 405M771 596L940 618M71 519L310 505"/>
+    <path id="main" d="M-12 542Q198 465 274 419T485 326Q656 257 764 254L1016 182M234 -20Q277 91 381 157T485 326Q510 467 374 740M766 -15Q723 123 762 249T757 449Q680 602 886 734M-27 165L244 249L351 264Q480 258 573 408L679 562L1023 645"/>
+  </defs>
+  <rect width="1000" height="720" fill="url(#blocks)"/>
+  <path fill="url(#squares)" d="M244 -4H1000V181L755 252L584 294L486 329Q480 206 378 156T244-4M0 535Q259 451 271 416L482 336L376 720H0Z"/>
+  <path fill="#d9eacb" d="M0 0H144L121 100L0 68ZM807 720L879 570L1000 583V720ZM0 407L77 375L50 506L0 519Z"/>
+  <use xlink:href="#park" transform="translate(180 47) rotate(17) scale(.76 1)"/>
+  <use xlink:href="#park" transform="translate(525 42) rotate(-18) scale(1.18 .84)"/>
+  <use xlink:href="#park" transform="translate(36 196) rotate(16) scale(.9 1.15)"/>
+  <use xlink:href="#park" transform="translate(290 325) rotate(16) scale(.74 .58)"/>
+  <use xlink:href="#park" transform="translate(817 301) rotate(17) scale(1.25 1.54)"/>
+  <use xlink:href="#park" transform="translate(519 548) rotate(14) scale(1.1 1.6)"/>
+  <use xlink:href="#park" transform="translate(95 597) rotate(-22) scale(1.05 .94)"/>
+  <path fill="none" stroke="#b3dfeb" stroke-width="24" d="M693 -11C670 84 569 99 604 184S692 270 616 332 598 427 527 496 388 575 490 737"/>
+  <use xlink:href="#streets" stroke-width="10" stroke="#e0e4db" fill="none"/>
+  <use xlink:href="#streets" stroke-width="7" stroke="white" fill="none"/>
+  <use xlink:href="#main" stroke-width="17" stroke="#dadfd3" fill="none"/>
+  <use xlink:href="#main" stroke-width="13" stroke="white" fill="none"/>
+  <use xlink:href="#main" stroke-width="5" stroke="#faf5da" fill="none"/>
+  <g fill="#d0e7c7" stroke-width="7" stroke="white">
+    <circle cx="484" cy="326" r="15"/><circle cx="761" cy="252" r="11"/><circle cx="273" cy="418" r="10"/>
+  </g>
+</svg>

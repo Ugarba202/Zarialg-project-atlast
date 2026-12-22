@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17231f;
+  --color-forest: #145c43;
+  --color-pine: #0c4431;
+  --color-muted: #53605b;
+  --color-line: #dce3de;
+  --color-paper: #f7f8f5;
+  --color-mist: #eff5f1;
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --radius-control: 0.55rem;
+  --duration-interaction: 180ms;
+}
+
+@layer base {
+  body {
+    background: white;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  main {
+    container-type: inline-size;
+  }
+
+  :focus-visible,
+  label:has(select:focus-visible) {
+    outline: 3px solid var(--color-forest);
+    outline-offset: 4px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  [id] {
+    scroll-margin-top: 1.5rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a,
+  button {
+    transition-property: color, background-color, border-color;
+    transition-duration: var(--duration-interaction);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0s !important;
+      animation-duration: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    width: min(85%, 76rem);
+    margin-inline: auto;
+  }
+
+  .skip-link {
+    @apply absolute top-3 left-4 z-20 -translate-y-[160%] rounded-control bg-white p-3 font-medium focus:translate-y-0;
+  }
+
+  .nav-link {
+    @apply relative flex min-h-11 items-center text-[0.9375rem] font-medium hover:text-forest md:min-h-20;
+  }
+
+  .nav-link[aria-current] {
+    @apply font-semibold text-forest;
+  }
+
+  .nav-link[aria-current]::after {
+    @apply absolute inset-x-0 bottom-0 hidden h-[3px] rounded-t-full bg-forest content-[''] md:block;
+  }
+
+  .action-link,
+  .text-link {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 text-[0.9375rem] font-semibold;
+  }
+
+  .action-link {
+    @apply min-h-13 gap-4 rounded-control bg-forest px-6 py-3 text-white hover:bg-pine;
+  }
+
+  .text-link {
+    @apply text-forest underline-offset-4 hover:text-pine hover:underline;
+  }
+
+  .action-link svg,
+  .text-link svg {
+    flex-shrink: 0;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 5.8vw, 5.5rem);
+    line-height: 1.01;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+
+  .section-title {
+    @apply text-2xl leading-tight font-semibold tracking-tight md:text-[1.75rem];
+  }
+
+  .lead {
+    @apply text-base leading-relaxed text-muted md:text-lg;
+  }
+
+  .hero {
+    position: relative;
+    isolation: isolate;
+    color: white;
+    background: #081728;
+    text-align: center;
+  }
+
+  .hero-photo {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(transparent 30%, rgb(3 15 29 / 40%) 65%, rgb(3 15 29 / 78%));
+  }
+
+  /* Leave the upper part of the chamber photograph clear of the headline. */
+  .hero-copy {
+    padding-block: clamp(15.5rem, 20vw, 18.75rem) clamp(3rem, 5vw, 5rem);
+  }
+
+  .hero-titles {
+    @apply flex items-center justify-center gap-3 text-xs font-semibold tracking-[0.15em] uppercase md:text-sm;
+  }
+
+  .hero-titles::before,
+  .hero-titles::after {
+    content: "";
+    width: clamp(1.25rem, 4vw, 3.75rem);
+    height: 1px;
+    background: #9adec0;
+  }
+
+  .hero-name {
+    margin-top: 0.75rem;
+    font-size: clamp(1.625rem, min(7.9vw, 1rem + 4.3vw), 5rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .hero-purpose {
+    margin-top: 0.75rem;
+    font-size: clamp(1.0625rem, 2vw, 1.625rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .hero .action-link {
+    @apply rounded-full bg-[#007a42] hover:bg-[#006234];
+  }
+
+  .hero .text-link {
+    color: white;
+  }
+
+  .hero :focus-visible {
+    outline-color: white;
+  }
+
+  .category-grid {
+    @apply mt-6 grid grid-cols-2 gap-3;
+  }
+
+  .category-link {
+    @apply flex h-full min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-line px-2 py-4 text-center text-[0.9375rem] font-semibold hover:border-forest hover:bg-paper;
+  }
+
+  .category-icon {
+    @apply grid size-13 shrink-0 place-items-center rounded-full;
+  }
+
+  @container (width >= 40rem) {
+    .category-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @container (width >= 70rem) {
+    .category-grid {
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 75rem) {
+    .wrap {
+      width: 91%;
+    }
+  }
+
+  @media (width < 64rem) {
+    .hero-copy .action-link {
+      gap: 0.625rem;
+      padding-inline: 1.125rem;
+    }
+    .hero-copy .text-link {
+      gap: 0.375rem;
+    }
+    .hero-copy .action-link,
+    .hero-copy .text-link {
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (width < 48rem) {
+    .wrap {
+      width: calc(100% - 40px);
+    }
+  }
+
+  @container (width < 48rem) {
+    .hero-titles {
+      gap: 0.5rem;
+      letter-spacing: 0.1em;
+    }
+  }
+
+  /* Container units follow the reader's font size even with text-only zoom. */
+  @container (width < 20rem) {
+    .display {
+      font-size: 2rem;
+    }
+    .hero-photo {
+      max-height: 16rem;
+      mask-image: linear-gradient(black 60%, transparent);
+    }
+    .hero-copy {
+      padding-top: 8rem;
+    }
+    .hero-titles::before,
+    .hero-titles::after {
+      display: none;
+    }
+    .category-grid {
+      grid-template-columns: 1fr;
+    }
+    .category-link {
+      flex-direction: row;
+      justify-content: start;
+      min-height: 3rem;
+      text-align: start;
+    }
+    .category-icon {
+      width: 50px;
+      height: 50px;
+    }
+  }
+}
